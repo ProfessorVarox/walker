@@ -20,7 +20,7 @@ export function buildNowPlayingEmbed(queue: MusicQueue): EmbedBuilder {
     .addFields(
       { name: 'Progress', value: progress, inline: false },
       { name: 'Volume', value: `${queue.volume}%`, inline: true },
-      { name: 'Loop', value: queue.loop === 'none' ? 'Off' : queue.loop === 'track' ? 'Track 🔂' : 'Queue 🔁', inline: true },
+      { name: 'Loop', value: formatLoop(queue.loop), inline: true },
       { name: 'Queue', value: `${queue.tracks.length} track(s)`, inline: true },
     )
     .setFooter({ text: `Requested by ${track.requester}` });
@@ -54,6 +54,14 @@ export function buildErrorEmbed(message: string): EmbedBuilder {
     .setColor('#ED4245')
     .setTitle('❌ Error')
     .setDescription(message);
+}
+
+function formatLoop(loop: 'none' | 'track' | 'queue'): string {
+  switch (loop) {
+    case 'track': return 'Track 🔂';
+    case 'queue': return 'Queue 🔁';
+    default: return 'Off';
+  }
 }
 
 export function buildSuccessEmbed(message: string): EmbedBuilder {
