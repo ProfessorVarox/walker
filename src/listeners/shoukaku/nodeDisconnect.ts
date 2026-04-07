@@ -11,6 +11,6 @@ export class ShoukakuDisconnectListener extends Listener {
 
   public run(name: string, players: unknown[], moved: boolean): void {
     if (moved) return;
-    this.container.logger.warn(`Lavalink node "${name}" disconnected. ${(players as unknown[]).length} players affected.`);
+    this.container.logger.warn(`Lavalink node "${name}" disconnected. ${players.length} players affected.`);
   }
 }

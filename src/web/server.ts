@@ -81,8 +81,10 @@ export function startDashboard(client: WalkerClient): void {
     }
   });
 
+  const staticLimiter = rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false });
+
   // Serve dashboard for all non-API routes
-  app.get('*', rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false }), (_req: Request, res: Response) => {
+  app.get('*', staticLimiter, (_req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
   });
 
