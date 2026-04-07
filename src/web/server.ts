@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import path from 'path';
+import rateLimit from 'express-rate-limit';
 import { WalkerClient } from '../lib/WalkerClient';
 
 export function startDashboard(client: WalkerClient): void {
@@ -9,8 +10,15 @@ export function startDashboard(client: WalkerClient): void {
   app.use(express.json());
   app.use(express.static(path.join(__dirname, 'public')));
 
+  const apiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 60,
+    standardHeaders: true,
+    legacyHeaders: false,
+  });
+
   // API Routes
-  app.get('/api/status', (_req: Request, res: Response) => {
+  app.get('/api/status', apiLimiter, (_req: Request, res: Response) => {
     res.json({
       status: 'online',
       guilds: client.guilds.cache.size,
@@ -19,7 +27,7 @@ export function startDashboard(client: WalkerClient): void {
     });
   });
 
-  app.get('/api/guilds', (_req: Request, res: Response) => {
+  app.get('/api/guilds', apiLimiter, (_req: Request, res: Response) => {
     const guilds = client.guilds.cache.map((g) => ({
       id: g.id,
       name: g.name,
@@ -29,7 +37,7 @@ export function startDashboard(client: WalkerClient): void {
     res.json(guilds);
   });
 
-  app.get('/api/settings/:guildId', async (req: Request, res: Response) => {
+  app.get('/api/settings/:guildId', apiLimiter, async (req: Request, res: Response) => {
     try {
       const guildId = req.params['guildId'] as string;
       const settings = await client.prisma.guildSettings.findUnique({
@@ -41,7 +49,7 @@ export function startDashboard(client: WalkerClient): void {
     }
   });
 
-  app.put('/api/settings/:guildId', async (req: Request, res: Response) => {
+  app.put('/api/settings/:guildId', apiLimiter, async (req: Request, res: Response) => {
     try {
       const guildId = req.params['guildId'] as string;
       const { defaultVolume, djRole, allowedChannels, announceChannel } = req.body as {
@@ -74,7 +82,7 @@ export function startDashboard(client: WalkerClient): void {
   });
 
   // Serve dashboard for all non-API routes
-  app.get('*', (_req: Request, res: Response) => {
+  app.get('*', rateLimit({ windowMs: 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false }), (_req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
   });
 
