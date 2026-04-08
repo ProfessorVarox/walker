@@ -1,16 +1,16 @@
 import { Command } from '@sapphire/framework';
 import { ChatInputCommandInteraction } from 'discord.js';
 import { container } from '@sapphire/framework';
-import { buildErrorEmbed, buildSuccessEmbed } from '../../lib/utils/embeds';
+import { buildErrorEmbed, buildSuccessEmbed } from '../lib/utils/embeds';
 
-export class PauseCommand extends Command {
+export class StopCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
-    super(context, { ...options, name: 'pause', description: 'Pause the current track' });
+    super(context, { ...options, name: 'stop', description: 'Stop playback and clear the queue' });
   }
 
   public override registerApplicationCommands(registry: Command.Registry): void {
     registry.registerChatInputCommand((builder) =>
-      builder.setName('pause').setDescription('Pause the current track')
+      builder.setName('stop').setDescription('Stop playback and clear the queue')
     );
   }
 
@@ -21,19 +21,14 @@ export class PauseCommand extends Command {
     }
 
     const queue = container.queues.get(interaction.guildId);
-    if (!queue?.current || !queue.player) {
+    if (!queue?.current) {
       await interaction.reply({ embeds: [buildErrorEmbed('Nothing is currently playing.')], ephemeral: true });
       return;
     }
 
-    if (queue.paused) {
-      await interaction.reply({ embeds: [buildErrorEmbed('The player is already paused.')], ephemeral: true });
-      return;
-    }
-
-    await queue.player.setPaused(true);
-    queue.paused = true;
-    await queue.updateControlMessage();
-    await interaction.reply({ embeds: [buildSuccessEmbed('⏸️ Paused the player.')], ephemeral: true });
+    queue.tracks = [];
+    queue.loop = 'none';
+    queue.destroy();
+    await interaction.reply({ embeds: [buildSuccessEmbed('⏹️ Stopped the player and cleared the queue.')] });
   }
 }

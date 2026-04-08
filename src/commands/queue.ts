@@ -1,16 +1,21 @@
 import { Command } from '@sapphire/framework';
 import { ChatInputCommandInteraction } from 'discord.js';
 import { container } from '@sapphire/framework';
-import { buildErrorEmbed, buildSuccessEmbed } from '../../lib/utils/embeds';
+import { buildErrorEmbed, buildQueueEmbed } from '../lib/utils/embeds';
 
-export class SkipCommand extends Command {
+export class QueueCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
-    super(context, { ...options, name: 'skip', description: 'Skip the current track' });
+    super(context, { ...options, name: 'queue', description: 'Show the current queue' });
   }
 
   public override registerApplicationCommands(registry: Command.Registry): void {
     registry.registerChatInputCommand((builder) =>
-      builder.setName('skip').setDescription('Skip the current track')
+      builder
+        .setName('queue')
+        .setDescription('Show the current queue')
+        .addIntegerOption((option) =>
+          option.setName('page').setDescription('Page number').setRequired(false).setMinValue(1)
+        )
     );
   }
 
@@ -21,13 +26,12 @@ export class SkipCommand extends Command {
     }
 
     const queue = container.queues.get(interaction.guildId);
-    if (!queue?.current || !queue.player) {
-      await interaction.reply({ embeds: [buildErrorEmbed('Nothing is currently playing.')], ephemeral: true });
+    if (!queue) {
+      await interaction.reply({ embeds: [buildErrorEmbed('There is no active queue.')], ephemeral: true });
       return;
     }
 
-    const title = queue.current.title;
-    await queue.player.stopTrack();
-    await interaction.reply({ embeds: [buildSuccessEmbed(`⏭️ Skipped **${title}**.`)], ephemeral: true });
+    const page = interaction.options.getInteger('page') ?? 1;
+    await interaction.reply({ embeds: [buildQueueEmbed(queue, page)] });
   }
 }

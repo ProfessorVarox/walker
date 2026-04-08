@@ -1,0 +1,54 @@
+Index: src/utils/LavalinkManager.ts
+===================================================================
+diff --git a/src/utils/LavalinkManager.ts b/src/utils/LavalinkManager.ts
+new file mode 100644
+--- /dev/null	(date 1775573165335)
++++ b/src/utils/LavalinkManager.ts	(date 1775573165335)
+@@ -0,0 +1,24 @@
++import {Manager, Node} from "moonlink.js";
++
++export class LavalinkManager {
++    private lavalinkConfig = process.env["LAVALINK_NODES"] as unknown as Node[];
++    public manager: Manager;
++
++    constructor () {
++        this.manager = new Manager({
++            nodes: this.lavalinkConfig,
++            options: {
++                clientName: "Walker Music Bot",
++                resume: true,
++                resumeTimeout: 3600,
++                trackHandling: {
++                    autoSkipOnError: true,
++                    skipStuckTracks: true,
++                    maxRetryAttempts: 3,
++                    trackStuckThreshold: 3000
++                }
++            }
++        });
++        this.manager.
++    }
++}
+Index: .sapphirerc.json
+===================================================================
+diff --git a/.sapphirerc.json b/.sapphirerc.json
+new file mode 100644
+--- /dev/null	(date 1775573165632)
++++ b/.sapphirerc.json	(date 1775573165632)
+@@ -0,0 +1,16 @@
++{
++  "projectLanguage": "ts",
++  "locations": {
++    "base": "src",
++    "arguments": "arguments",
++    "commands": "commands",
++    "listeners": "listeners",
++    "preconditions": "preconditions",
++    "interaction-handlers": "interaction-handlers",
++    "routes": ""
++  },
++  "customFileTemplates": {
++    "enabled": true,
++    "location": "templates"
++  }
++}

@@ -1,8 +1,8 @@
 import { Command } from '@sapphire/framework';
 import { ChatInputCommandInteraction, GuildMember, VoiceChannel } from 'discord.js';
 import { container } from '@sapphire/framework';
-import { MusicQueue } from '../../lib/MusicQueue';
-import { buildErrorEmbed, buildSuccessEmbed } from '../../lib/utils/embeds';
+import { MusicQueue } from '../lib/MusicQueue';
+import { buildErrorEmbed, buildSuccessEmbed } from '../lib/utils/embeds';
 import { LoadType } from 'shoukaku';
 
 export class PlayCommand extends Command {

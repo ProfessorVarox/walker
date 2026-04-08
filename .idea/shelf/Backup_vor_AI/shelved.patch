@@ -1,0 +1,26 @@
+Index: .sapphirerc.json
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.sapphirerc.json b/.sapphirerc.json
+new file mode 100644
+--- /dev/null	(date 1775659109747)
++++ b/.sapphirerc.json	(date 1775659109747)
+@@ -0,0 +1,16 @@
++{
++  "projectLanguage": "ts",
++  "locations": {
++    "base": "src",
++    "arguments": "arguments",
++    "commands": "commands",
++    "listeners": "listeners",
++    "preconditions": "preconditions",
++    "interaction-handlers": "interaction-handlers",
++    "routes": ""
++  },
++  "customFileTemplates": {
++    "enabled": true,
++    "location": "templates"
++  }
++}

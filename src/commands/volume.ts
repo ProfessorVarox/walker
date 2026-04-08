@@ -1,17 +1,26 @@
 import { Command } from '@sapphire/framework';
 import { ChatInputCommandInteraction } from 'discord.js';
 import { container } from '@sapphire/framework';
-import { buildErrorEmbed, buildNowPlayingEmbed } from '../../lib/utils/embeds';
-import { buildMusicControls } from '../../lib/utils/buttons';
+import { buildErrorEmbed, buildSuccessEmbed } from '../lib/utils/embeds';
 
-export class NowPlayingCommand extends Command {
+export class VolumeCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
-    super(context, { ...options, name: 'nowplaying', description: 'Show the currently playing track' });
+    super(context, { ...options, name: 'volume', description: 'Set the volume' });
   }
 
   public override registerApplicationCommands(registry: Command.Registry): void {
     registry.registerChatInputCommand((builder) =>
-      builder.setName('nowplaying').setDescription('Show the currently playing track')
+      builder
+        .setName('volume')
+        .setDescription('Set the volume')
+        .addIntegerOption((option) =>
+          option
+            .setName('level')
+            .setDescription('Volume level (0-200)')
+            .setRequired(true)
+            .setMinValue(0)
+            .setMaxValue(200)
+        )
     );
   }
 
@@ -22,14 +31,15 @@ export class NowPlayingCommand extends Command {
     }
 
     const queue = container.queues.get(interaction.guildId);
-    if (!queue?.current) {
+    if (!queue?.player) {
       await interaction.reply({ embeds: [buildErrorEmbed('Nothing is currently playing.')], ephemeral: true });
       return;
     }
 
-    await interaction.reply({
-      embeds: [buildNowPlayingEmbed(queue)],
-      components: [buildMusicControls(queue)],
-    });
+    const level = interaction.options.getInteger('level', true);
+    queue.volume = level;
+    await queue.player.setGlobalVolume(level);
+    await queue.updateControlMessage();
+    await interaction.reply({ embeds: [buildSuccessEmbed(`🔊 Volume set to **${level}%**.`)], ephemeral: true });
   }
 }
