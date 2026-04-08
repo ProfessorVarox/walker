@@ -6,7 +6,7 @@ const client = new WalkerClient();
 
 const main = async () => {
   try {
-    await client.login(process.env.DISCORD_TOKEN);
+    await client.login(process.env.TOKEN);
   } catch (error) {
     client.logger.fatal(error);
     client.destroy();

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="634ab0ed-cb14-4298-9826-a3eed206557c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.sapphirerc.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/prisma/schema.prisma" beforeDir="false" afterPath="$PROJECT_DIR$/prisma/schema.prisma" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/nowplaying.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/nowplaying.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/pause.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/pause.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/play.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/play.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/queue.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/queue.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/resume.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/resume.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/skip.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/skip.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/stop.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/stop.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/commands/music/volume.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/commands/volume.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/WalkerClient.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/WalkerClient.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/listeners/client/ready.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/listeners/ready.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_D:/Discordbots/walker" value="3ANvwqpfaRhq3YMZCrvuO3deMYp" />
+    </persistenceIdMap>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ProfessorVarox&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/ProfessorVarox/walker.git&quot;,
+    &quot;accountId&quot;: &quot;9addf92f-d195-4d77-9afe-0387dd27f3cf&quot;
+  }
+}</component>
+  <component name="JsbtTreeLayoutManager">
+    <layout place="tools.popupGrunt">
+      <scroll-view-position x="0" y="0" />
+    </layout>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="3ANvwqpfaRhq3YMZCrvuO3deMYp" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "copilot/create-discord-music-bot",
+    "ignore.virus.scanning.warn.message": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "last_opened_file_path": "D:/Discordbots/walker",
+    "nodejs_package_manager_path": "npm",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "ts.external.directory.path": "D:\\Discordbots\\walker\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "TypeScript"
+    ]
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Discordbots\walker" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Discordbots\walker\src\listeners" />
+      <recent name="D:\Discordbots\walker\src\commands" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.31033.133" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="ShelveChangesManager">
+    <option name="remove_strategy" value="true" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="634ab0ed-cb14-4298-9826-a3eed206557c" name="Changes" comment="" />
+      <created>1772446085323</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1772446085323</updated>
+      <workItem from="1772446088897" duration="30000" />
+      <workItem from="1772446171246" duration="1886000" />
+      <workItem from="1772448131639" duration="3088000" />
+      <workItem from="1772550180176" duration="889000" />
+      <workItem from="1775572962208" duration="440000" />
+      <workItem from="1775658633047" duration="2100000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+    <option name="exactExcludedFiles">
+      <list>
+        <option value="$PROJECT_DIR$/src/index.js" />
+      </list>
+    </option>
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="master" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
+  </component>
+</project>

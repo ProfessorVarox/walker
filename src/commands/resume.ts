@@ -1,26 +1,16 @@
 import { Command } from '@sapphire/framework';
 import { ChatInputCommandInteraction } from 'discord.js';
 import { container } from '@sapphire/framework';
-import { buildErrorEmbed, buildSuccessEmbed } from '../../lib/utils/embeds';
+import { buildErrorEmbed, buildSuccessEmbed } from '../lib/utils/embeds';
 
-export class VolumeCommand extends Command {
+export class ResumeCommand extends Command {
   public constructor(context: Command.LoaderContext, options: Command.Options) {
-    super(context, { ...options, name: 'volume', description: 'Set the volume' });
+    super(context, { ...options, name: 'resume', description: 'Resume the paused track' });
   }
 
   public override registerApplicationCommands(registry: Command.Registry): void {
     registry.registerChatInputCommand((builder) =>
-      builder
-        .setName('volume')
-        .setDescription('Set the volume')
-        .addIntegerOption((option) =>
-          option
-            .setName('level')
-            .setDescription('Volume level (0-200)')
-            .setRequired(true)
-            .setMinValue(0)
-            .setMaxValue(200)
-        )
+      builder.setName('resume').setDescription('Resume the paused track')
     );
   }
 
@@ -31,15 +21,19 @@ export class VolumeCommand extends Command {
     }
 
     const queue = container.queues.get(interaction.guildId);
-    if (!queue?.player) {
+    if (!queue?.current || !queue.player) {
       await interaction.reply({ embeds: [buildErrorEmbed('Nothing is currently playing.')], ephemeral: true });
       return;
     }
 
-    const level = interaction.options.getInteger('level', true);
-    queue.volume = level;
-    await queue.player.setGlobalVolume(level);
+    if (!queue.paused) {
+      await interaction.reply({ embeds: [buildErrorEmbed('The player is not paused.')], ephemeral: true });
+      return;
+    }
+
+    await queue.player.setPaused(false);
+    queue.paused = false;
     await queue.updateControlMessage();
-    await interaction.reply({ embeds: [buildSuccessEmbed(`🔊 Volume set to **${level}%**.`)], ephemeral: true });
+    await interaction.reply({ embeds: [buildSuccessEmbed('▶️ Resumed the player.')], ephemeral: true });
   }
 }

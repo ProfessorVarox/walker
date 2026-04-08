@@ -1,0 +1,171 @@
+Index: .env.example
+===================================================================
+diff --git a/.env.example b/.env.example
+--- a/.env.example	(revision 552964450803cf68de31d616b8488830b9e055e6)
++++ b/.env.example	(date 1775573165462)
+@@ -1,15 +1,8 @@
+-DISCORD_TOKEN=your_discord_bot_token_here
+-DISCORD_CLIENT_ID=your_discord_client_id_here
+-GUILD_ID=your_guild_id_for_dev_commands
++# Environment variables declared in this file are NOT automatically loaded by Prisma.
++# Please add `import "dotenv/config";` to your `prisma.config.ts` file, or use the Prisma CLI with Bun
++# to load environment variables from .env files: https://pris.ly/prisma-config-env-vars.
+ 
+-# Lavalink configuration
+-LAVALINK_HOST=localhost
+-LAVALINK_PORT=2333
+-LAVALINK_PASSWORD=youshallnotpass
++# Prisma supports the native connection string format for PostgreSQL, MySQL, SQLite, SQL Server, MongoDB and CockroachDB.
++# See the documentation for all the connection string options: https://pris.ly/d/connection-strings
+ 
+-# Database
+-DATABASE_URL="file:./dev.db"
+-
+-# Web Dashboard
+-DASHBOARD_PORT=3000
+-DASHBOARD_SECRET=your_dashboard_secret_here
++DATABASE_URL=
+Index: src/index.ts
+===================================================================
+diff --git a/src/index.ts b/src/index.ts
+--- a/src/index.ts	(revision 552964450803cf68de31d616b8488830b9e055e6)
++++ b/src/index.ts	(date 1775573165522)
+@@ -1,17 +1,22 @@
+-import 'dotenv/config';
+-import '@sapphire/plugin-logger/register';
+-import { WalkerClient } from './lib/WalkerClient';
++import {container, LogLevel, SapphireClient} from '@sapphire/framework';
++import {GatewayIntentBits} from 'discord.js';
++import "dotenv/config";
++
++const client = new SapphireClient({
++    intents: [GatewayIntentBits.MessageContent, GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
++    loadMessageCommandListeners: true,
++    logger: {
++        level: process.env["DEBUG"] ? LogLevel.Debug : LogLevel.Info
++    },
++    loadApplicationCommandRegistriesStatusListeners: true
++});
+ 
+-const client = new WalkerClient();
++client.login(process.env["TOKEN"]).catch(container.logger.fatal);
+ 
+-const main = async () => {
+-  try {
+-    await client.login(process.env.DISCORD_TOKEN);
+-  } catch (error) {
+-    client.logger.fatal(error);
+-    client.destroy();
+-    process.exit(1);
+-  }
+-};
++client.once("clientReady", () => {
++    container.logger.info(`Logged in as ${client.user?.tag}`);
++})
+ 
+-void main();
++console.log(process.env["LAVALINK_NODES"]);
++
++
+Index: package.json
+===================================================================
+diff --git a/package.json b/package.json
+--- a/package.json	(revision 552964450803cf68de31d616b8488830b9e055e6)
++++ b/package.json	(date 1775573165746)
+@@ -1,32 +1,36 @@
+ {
+   "name": "walker",
+-  "version": "1.0.0",
+-  "description": "A simple but powerful Discord music bot",
++  "version": "1.0.0-beta",
+   "main": "dist/index.js",
++  "author": {
++    "email": "kontakt@daniel-schmitt.de",
++    "name": "Daniel Schmitt"
++  },
++  "license": "MIT",
+   "scripts": {
++    "dev": "tsc-watch --noClear --onSuccess \"node ./dist/index.js\"",
+     "build": "tsc",
+-    "start": "node dist/index.js",
+-    "dev": "ts-node src/index.ts",
+-    "db:generate": "prisma generate",
+-    "db:migrate": "prisma migrate dev",
+-    "db:push": "prisma db push"
++    "start": "node dist/index.js"
+   },
++  "packageManager": "yarn@4.12.0",
++  "type": "module",
+   "dependencies": {
+-    "@prisma/client": "^5.22.0",
+-    "@sapphire/framework": "^5.3.3",
+-    "@sapphire/plugin-logger": "^4.0.2",
+-    "@sapphire/utilities": "^3.17.0",
+-    "discord.js": "^14.16.3",
+-    "dotenv": "^16.4.7",
+-    "express": "^4.21.2",
+-    "express-rate-limit": "^8.3.2",
+-    "shoukaku": "^4.1.1"
++    "@prisma/adapter-pg": "^7.4.2",
++    "@prisma/client": "^7.4.2",
++    "@sapphire/framework": "^5.5.0",
++    "discord.js": "^14.25.1",
++    "dotenv": "^17.3.1",
++    "moonlink.js": "^5.2.0",
++    "pg": "^8.19.0"
+   },
+   "devDependencies": {
+-    "@types/express": "^5.0.0",
+-    "@types/node": "^22.10.7",
+-    "prisma": "^5.22.0",
+-    "ts-node": "^10.9.2",
+-    "typescript": "^5.7.3"
++    "@sapphire/decorators": "^6.2.0",
++    "@sapphire/ts-config": "^5.0.3",
++    "@types/node": "^25.3.3",
++    "@types/pg": "^8.18.0",
++    "prisma": "^7.4.2",
++    "tsc-watch": "^7.2.0",
++    "tsx": "^4.21.0",
++    "typescript": "^5.9.3"
+   }
+ }
+Index: tsconfig.json
+===================================================================
+diff --git a/tsconfig.json b/tsconfig.json
+--- a/tsconfig.json	(revision 552964450803cf68de31d616b8488830b9e055e6)
++++ b/tsconfig.json	(date 1775573165682)
+@@ -1,21 +1,18 @@
+ {
++  "extends": [
++    "@sapphire/ts-config/decorators",
++    "@sapphire/ts-config/base"
++  ],
+   "compilerOptions": {
+-    "target": "ES2022",
+-    "module": "commonjs",
+-    "lib": ["ES2022"],
+-    "outDir": "./dist",
+-    "rootDir": "./src",
++    "module": "ESNext",
++    "moduleResolution": "bundler",
++    "target": "ES2023",
+     "strict": true,
+     "esModuleInterop": true,
+-    "skipLibCheck": true,
+-    "forceConsistentCasingInFileNames": true,
+-    "resolveJsonModule": true,
+-    "declaration": true,
+-    "declarationMap": true,
+-    "sourceMap": true,
+-    "experimentalDecorators": true,
+-    "emitDecoratorMetadata": true
++    "outDir": "dist",
++    "sourceMap": true
+   },
+-  "include": ["src/**/*"],
+-  "exclude": ["node_modules", "dist"]
++  "include": [
++    "prisma.config.ts"
++  ]
+ }
